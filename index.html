@@ -1,206 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NFT Hunter AI</title>
+<meta name="theme-color" content="#080b16">
+<title>NFT Hunter AI — لوحة التحكم</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d19;color:#fff;font-family:Arial;padding:16px}
-header{text-align:center;padding:22px 0}
-h1{color:#9b83ff;font-size:26px}
-p{color:#aab4ca;line-height:1.7}
-.card{background:#151e30;border:1px solid #293650;border-radius:14px;padding:16px;margin:14px 0}
-h2{font-size:18px;color:#c2b6ff}
-input,select{width:100%;padding:13px;margin:7px 0;background:#0b1324;color:white;border:1px solid #394867;border-radius:9px;font-size:14px}
-button{width:100%;padding:13px;background:#7965ff;color:white;border:0;border-radius:9px;margin-top:9px;font-weight:bold;font-size:15px}
-.wallet{background:#202b41;padding:13px;border-radius:10px;margin-top:10px;overflow-wrap:anywhere}
-.wallet small{color:#aab4ca}
-.tag{color:#9b8aff;font-size:12px}
-.green{color:#64dba0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#202b41;padding:15px;border-radius:10px;text-align:center}
-.stat b{font-size:23px;color:#a993ff;display:block}
-.delete{background:#713c49}
-footer{text-align:center;color:#74809a;padding:20px}
+:root{color-scheme:dark;--bg:#080b16;--panel:#11182a;--line:#25304a;--muted:#9ba8c4;--purple:#9b87ff;--green:#63d9a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#1c1740 0,transparent 35%),var(--bg);color:#f7f8ff;font-family:Arial,sans-serif;padding:20px;max-width:1100px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0 26px}
+.brand{font-size:22px;font-weight:800;color:var(--purple)}.sub{color:var(--muted);font-size:13px;margin-top:7px}
+.pill{border:1px solid #3b315f;color:#c8bbff;background:#211b3b;border-radius:30px;padding:8px 13px;font-size:12px}
+h1{font-size:28px;margin:8px 0}h2{font-size:17px;margin:0 0 14px}
+p{color:var(--muted);line-height:1.7;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat,.panel{background:linear-gradient(145deg,#151d32,#101626);border:1px solid var(--line);border-radius:16px;padding:17px}
+.stat b{font-size:25px;color:var(--purple);display:block;margin-bottom:6px}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{margin-bottom:14px}
+label{font-size:12px;color:#c5cde0;display:block;margin:10px 0 5px}
+input,select{width:100%;padding:12px;background:#090f1e;border:1px solid #303c58;border-radius:10px;color:white;font-size:14px}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 15px;background:#7865e9;color:white;font-weight:700;font-size:13px}
+button.secondary{background:#27314a;color:#e3e8f7}button.danger{background:#57303e;color:#ffdce4}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+.wallet{background:#0b1222;border:1px solid #28334e;border-radius:12px;padding:13px;margin-top:9px;overflow-wrap:anywhere}
+.wallet strong{display:block;margin-bottom:7px}.wallet small{color:var(--muted)}
+.notice{border-right:3px solid var(--purple);padding:10px 12px;background:#17152c;border-radius:8px;color:#d9d2ff;font-size:12px;line-height:1.7}
+.status{display:inline-block;color:var(--green);font-size:12px}.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed #39435b;border-radius:12px}
+footer{text-align:center;color:#65718d;font-size:12px;padding:20px}
+@media(max-width:720px){body{padding:14px}.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}h1{font-size:23px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>💎 NFT HUNTER AI</h1>
-<p>Multi-Wallet NFT Discovery System</p>
-<p>نظام اكتشاف وتجميع NFT متعدد المحافظ</p>
+ <div><div class="brand">💎 NFT HUNTER AI</div><div class="sub">منصة اكتشاف ومتابعة مشاريع NFT المجانية</div></div>
+ <div class="pill">نسخة تطويرية · واجهة أولية</div>
 </header>
-
-<div class="stats">
-<div class="stat">
-<b id="count">0</b>
-المحافظ المسجلة
+<section>
+ <h1>لوحة التحكم</h1>
+ <p>تابع المحافظ ومشاريع Free Mint من مكان واحد. لا يتم تنفيذ شراء أو توقيع أو تحويل تلقائي.</p>
+</section>
+<div class="grid">
+ <div class="stat"><b id="walletCount">0</b><span>المحافظ المسجلة على هذا الجهاز</span></div>
+ <div class="stat"><b>2</b><span>شبكات مخطط لدعمها</span></div>
+ <div class="stat"><b>0</b><span>فرص موثقة حالياً</span></div>
+ <div class="stat"><b>—</b><span>حالة فحص المصادر المباشرة</span></div>
 </div>
-<div class="stat">
-<b>2</b>
-الشبكات المدعومة
+<div class="layout">
+ <main>
+  <section class="panel">
+   <h2>🔎 مكتشف Free Mint</h2>
+   <p>سيعرض هذا القسم المشاريع التي تم التحقق من أن سعر الـMint فيها صفر. لا توجد حالياً خدمة بيانات مباشرة متصلة، لذلك لن نعرض فرصاً وهمية.</p>
+   <div class="notice">قاعدة التصفية: استبعاد أي مشروع يطلب ثمناً للـMint. قد تبقى رسوم شبكة (Gas) أو شروط أخرى؛ يجب إظهارها بوضوح قبل أي إجراء.</div>
+   <div class="actions"><button id="checkBtn" type="button">فحص اتصال المصادر</button><button class="secondary" id="resetScan" type="button">مسح النتيجة</button></div>
+   <p id="scanMessage" aria-live="polite">لم يتم الاتصال بمصدر بيانات حتى الآن.</p>
+  </section>
+  <section class="panel">
+   <h2>🖼️ المشاريع المكتشفة</h2>
+   <div class="empty">لا توجد مشاريع موثقة لعرضها بعد.<br>سيظهر هنا اسم المشروع، الشبكة، رابط المصدر، وسعر الـMint ورسوم الشبكة.</div>
+  </section>
+  <section class="panel">
+   <h2>📦 مقتنيات NFT</h2>
+   <p>سيتم عرض المقتنيات العامة بعد ربط مزود بيانات موثوق بعناوين المحافظ.</p>
+  </section>
+ </main>
+ <aside>
+  <section class="panel">
+   <h2>👑 المحفظة الرئيسية</h2>
+   <div id="mainWallet" class="empty">لم يتم تعيين محفظة رئيسية.</div>
+  </section>
+  <section class="panel">
+   <h2>➕ إضافة عنوان محفظة</h2>
+   <label for="walletName">اسم المحفظة</label><input id="walletName" maxlength="40" placeholder="مثال: المحفظة الرئيسية">
+   <label for="walletAddress">العنوان العام فقط</label><input id="walletAddress" autocomplete="off" placeholder="0x..." inputmode="text">
+   <label for="network">الشبكة</label><select id="network"><option>Ethereum</option><option>BNB Chain</option></select>
+   <label for="walletType">النوع</label><select id="walletType"><option value="sub">محفظة فرعية</option><option value="main">محفظة رئيسية</option></select>
+   <button id="addWallet" style="width:100%;margin-top:13px">إضافة المحفظة</button>
+   <p class="notice" style="margin-top:12px">لا تدخل المفتاح الخاص أو عبارة الاسترداد مطلقاً. هذه الواجهة تحفظ العناوين العامة محلياً في المتصفح فقط.</p>
+  </section>
+  <section class="panel">
+   <h2>👛 المحافظ المرتبطة</h2><div id="walletList"><div class="empty">لا توجد محافظ مسجلة.</div></div>
+  </section>
+ </aside>
 </div>
-</div>
-
-<div class="card">
-<h2>👑 المحفظة الرئيسية</h2>
-<div id="mainWallet">لم تتم إضافة المحفظة الرئيسية.</div>
-</div>
-
-<div class="card">
-<h2>➕ إضافة محفظة</h2>
-<input id="walletName" placeholder="اسم المحفظة">
-<input id="walletAddress" placeholder="عنوان المحفظة العامة 0x...">
-<select id="network">
-<option value="Ethereum">Ethereum</option>
-<option value="BNB Chain">BNB Chain</option>
-</select>
-<select id="walletType">
-<option value="sub">محفظة فرعية</option>
-<option value="main">محفظة رئيسية</option>
-</select>
-<button onclick="addWallet()">إضافة المحفظة</button>
-<p class="tag">أدخل العنوان العام فقط. لا تدخل المفتاح الخاص أو عبارة الاسترداد.</p>
-</div>
-
-<div class="card">
-<h2>👛 MULTI-WALLET MANAGER</h2>
-<div id="walletList">لا توجد محافظ مسجلة.</div>
-</div>
-
-<div class="card">
-<h2>🔎 FREE MINT HUNTER</h2>
-<p>محرك اكتشاف فرص NFT المجانية.</p>
-<button onclick="scan()">فحص حالة النظام</button>
-<div id="scanResult" class="green"></div>
-</div>
-
-<div class="card">
-<h2>🌐 NETWORK STATUS</h2>
-<p>⟠ Ethereum: مدعومة في إعدادات المشروع.</p>
-<p>🟡 BNB Chain: مدعومة في إعدادات المشروع.</p>
-<p class="tag">مصادر البيانات المباشرة لم يتم ربطها بعد.</p>
-</div>
-
-<div class="card">
-<h2>📦 NFT COLLECTION</h2>
-<p>سيظهر هنا سجل NFTs التي تمتلكها المحافظ بعد ربط مصادر بيانات البلوكشين.</p>
-<p class="tag">نقل المقتنيات يحتاج توقيع معاملة آمنة من مالك المحفظة.</p>
-</div>
-
-<footer>NFT HUNTER AI © 2026</footer>
-
+<footer>NFT HUNTER AI © 2026 · لا توجد معاملات مالية آلية في هذه النسخة</footer>
 <script>
+const KEY="nftHunterPublicWalletsV2";
 let wallets=[];
-try{
-wallets=JSON.parse(localStorage.getItem("nftWallets")||"[]");
-}catch(e){wallets=[];}
-
-function save(){
-localStorage.setItem("nftWallets",JSON.stringify(wallets));
-render();
-}
-
-function addWallet(){
-let name=document.getElementById("walletName").value.trim();
-let address=document.getElementById("walletAddress").value.trim();
-let network=document.getElementById("network").value;
-let type=document.getElementById("walletType").value;
-
-if(!name||!address){
-alert("أدخل اسم المحفظة وعنوانها.");
-return;
-}
-if(!/^0x[a-fA-F0-9]{40}$/.test(address)){
-alert("عنوان المحفظة غير صحيح. تحقق من العنوان.");
-return;
-}
-if(wallets.some(w=>w.address.toLowerCase()===address.toLowerCase())){
-alert("هذه المحفظة مسجلة بالفعل.");
-return;
-}
-if(type==="main"){
-wallets.forEach(w=>w.type="sub");
-}
-wallets.push({name,address,network,type});
-document.getElementById("walletName").value="";
-document.getElementById("walletAddress").value="";
-save();
-}
-
-function setMain(index){
-wallets.forEach(w=>w.type="sub");
-wallets[index].type="main";
-save();
-}
-
-function removeWallet(index){
-if(!confirm("هل تريد حذف هذه المحفظة من القائمة؟"))return;
-wallets.splice(index,1);
-save();
-}
-
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"[]");wallets=Array.isArray(saved)?saved.filter(w=>w&&typeof w.address==="string"):[]}catch(e){wallets=[]}
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(wallets));render()}catch(e){alert("تعذر حفظ البيانات على هذا الجهاز.")}}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){
-document.getElementById("count").textContent=wallets.length;
-
-let main=wallets.find(w=>w.type==="main");
-document.getElementById("mainWallet").innerHTML=main?
-"<b>"+escapeHTML(main.name)+"</b><p>"+escapeHTML(main.address)+"</p><small>"+escapeHTML(main.network)+"</small>":
-"لم تتم إضافة المحفظة الرئيسية.";
-
-let list=document.getElementById("walletList");
-if(!wallets.length){
-list.textContent="لا توجد محافظ مسجلة.";
-return;
+ $("walletCount").textContent=wallets.length;
+ const main=wallets.find(w=>w.type==="main");
+ $("mainWallet").className=main?"wallet":"empty";
+ $("mainWallet").innerHTML=main?'<strong>'+safe(main.name)+'</strong><div>'+safe(main.address)+'</div><small>'+safe(main.network)+'</small>':"لم يتم تعيين محفظة رئيسية.";
+ const list=$("walletList");list.replaceChildren();
+ if(!wallets.length){list.innerHTML='<div class="empty">لا توجد محافظ مسجلة.</div>';return}
+ wallets.forEach((w,i)=>{
+  const card=document.createElement("div");card.className="wallet";
+  const title=document.createElement("strong");title.textContent=(w.type==="main"?"👑 ":"")+w.name;
+  const address=document.createElement("div");address.textContent=w.address;
+  const meta=document.createElement("small");meta.textContent=w.network;
+  card.append(title,address,meta);
+  const actions=document.createElement("div");actions.className="actions";
+  if(w.type!=="main"){const make=document.createElement("button");make.className="secondary";make.textContent="تعيين رئيسية";make.onclick=()=>{wallets=wallets.map((x,j)=>({...x,type:j===i?"main":"sub"}));persist()};actions.append(make)}
+  const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=()=>{if(confirm("حذف العنوان من هذه القائمة؟")){wallets.splice(i,1);persist()}};actions.append(del);card.append(actions);list.append(card);
+ });
 }
-
-list.innerHTML="";
-wallets.forEach((w,i)=>{
-let div=document.createElement("div");
-div.className="wallet";
-
-let title=document.createElement("b");
-title.textContent=w.name+" "+(w.type==="main"?"👑":"");
-
-let address=document.createElement("p");
-address.textContent=w.address;
-
-let network=document.createElement("small");
-network.textContent=w.network;
-
-div.append(title,address,network);
-
-if(w.type!=="main"){
-let mainBtn=document.createElement("button");
-mainBtn.textContent="تعيين كمحفظة رئيسية";
-mainBtn.onclick=()=>setMain(i);
-div.appendChild(mainBtn);
-}
-
-let deleteBtn=document.createElement("button");
-deleteBtn.className="delete";
-deleteBtn.textContent="حذف من القائمة";
-deleteBtn.onclick=()=>removeWallet(i);
-div.appendChild(deleteBtn);
-list.appendChild(div);
+$("addWallet").addEventListener("click",()=>{
+ const name=$("walletName").value.trim(),address=$("walletAddress").value.trim(),network=$("network").value,type=$("walletType").value;
+ if(!name||!/^0x[a-fA-F0-9]{40}$/.test(address)){alert("أدخل اسماً وعنواناً عاماً صحيحاً يبدأ بـ 0x.");return}
+ if(wallets.some(w=>w.address.toLowerCase()===address.toLowerCase())){alert("هذا العنوان مسجل بالفعل.");return}
+ wallets=wallets.map(w=>({...w,type:type==="main"?"sub":w.type}));wallets.push({name,address,network,type});$("walletName").value="";$("walletAddress").value="";persist();
 });
-}
-
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-function scan(){
-document.getElementById("scanResult").textContent=
-"تم فحص إعدادات الواجهة. اكتشاف Free Mint المباشر يحتاج ربط مصادر بيانات حقيقية.";
-}
-
+$("checkBtn").addEventListener("click",()=>{$("scanMessage").textContent="لم يتم ربط مزود بيانات بعد. لم يتم إجراء فحص على البلوكشين أو اكتشاف فرص مباشرة.";});
+$("resetScan").addEventListener("click",()=>{$("scanMessage").textContent="لم يتم الاتصال بمصدر بيانات حتى الآن.";});
 render();
 </script>
 </body>
