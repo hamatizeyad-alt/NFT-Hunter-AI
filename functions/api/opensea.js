@@ -55,6 +55,12 @@ export async function onRequest(context) {
     copy("chain", value => /^[a-z0-9_-]{1,40}$/i.test(value));
     copy("limit", limit);
     copy("order_by", oneOf("created_date", "one_day_volume", "seven_day_volume", "thirty_day_volume", "total_volume"));
+  } else if (/^chain\/(ethereum|bnb|base|polygon|arbitrum|optimism|avalanche)\/account\/0x[a-f0-9]{40}\/nfts$/i.test(path)) {
+    endpoint = "/" + path;
+    copy("limit", limit);
+    copy("include_auto_hidden", oneOf("true", "false"));
+    const cursor = incoming.searchParams.get("next");
+    if (cursor && cursor.length <= 500) params.set("next", cursor);
   } else if (/^drops\/[a-z0-9-]{1,100}$/i.test(path)) {
     endpoint = "/" + path;
   } else {
