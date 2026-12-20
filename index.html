@@ -67,30 +67,20 @@ footer{text-align:center;color:#65718d;font-size:12px;padding:20px}
   </section>
 
   <section class="panel" id="liveDiscovery">
-   <h2>🚀 مكتشف OpenSea المباشر</h2>
-   <p>اتصال قراءة ببيانات OpenSea الرسمية: البحث عن المجموعات، استعراض أحدث المجموعات، وفتح تفاصيلها. هذه البيانات لا تثبت وحدها أن الـMint مجاني.</p>
-   <label for="apiKeyInput">مفتاح OpenSea API المجاني</label>
-   <input id="apiKeyInput" type="password" autocomplete="off" placeholder="الصق مفتاح OpenSea هنا — يبقى في جلسة المتصفح فقط">
-   <div class="actions">
-    <button id="saveApiKey" type="button">اتصال وحفظ مؤقت</button>
-    <button id="getFreeKey" class="secondary" type="button">طلب مفتاح مجاني مؤقت</button>
-   </div>
-   <p id="apiStatus" aria-live="polite">غير متصل. يمكن طلب مفتاح مجاني مؤقت من OpenSea؛ صلاحية المفتاح الفوري 7 أيام بحسب OpenSea.</p>
-   <div class="notice">الأمان: المفتاح يُحفظ في sessionStorage لهذه الجلسة فقط، ويُستخدم من المتصفح مباشرة؛ هذا مناسب للتجربة الشخصية وليس للنشر العام. عند نشر التطبيق للآخرين يجب نقل الطلبات إلى خادم يحفظ المفتاح كسِرّ.</div>
-   <label for="liveQuery">ابحث عن مجموعة / مشروع</label>
-   <input id="liveQuery" maxlength="100" placeholder="مثال: art, gaming, اسم المجموعة">
+   <h2>🛰️ اكتشاف إصدارات NFT من OpenSea</h2>
+   <p>يعرض الإصدارات المميزة والقادمة والحديثة من بيانات OpenSea الرسمية. يتم تصنيف المرحلة مجانية فقط عندما تعيد بيانات OpenSea سعراً رقمياً يساوي صفراً؛ رسوم الشبكة Gas منفصلة دائماً.</p>
+   <div class="notice">الاتصال الآمن يعمل عبر خادم وسيط؛ لا تضع مفتاح API في هذه الصفحة. إذا لم يظهر الاتصال، يلزم نشر المشروع على Cloudflare Pages وإضافة سر OPENSEA_API_KEY مرة واحدة (التعليمات في README).</div>
+   <p id="apiStatus" aria-live="polite">جارٍ فحص إعداد الخادم...</p>
+   <label for="dropType">نوع الإصدارات</label>
+   <select id="dropType"><option value="upcoming">القادمة</option><option value="featured">المميزة</option><option value="recently_minted">التي بدأت / سُكّت حديثاً</option></select>
    <label for="liveChain">الشبكة</label>
-   <select id="liveChain">
-    <option value="ethereum">Ethereum</option><option value="base">Base</option><option value="polygon">Polygon</option><option value="arbitrum">Arbitrum</option><option value="optimism">Optimism</option><option value="avalanche">Avalanche</option><option value="solana">Solana</option><option value="bnb">BNB Chain</option>
-   </select>
-   <div class="actions">
-    <button id="liveSearch" type="button">بحث مباشر</button>
-    <button id="latestCollections" class="secondary" type="button">أحدث المجموعات</button>
-   </div>
-   <div id="liveResults" aria-live="polite"><div class="empty">أدخل مفتاح API واتصل لبدء البحث المباشر.</div></div>
-   <p class="notice">تصنيف Free Mint: غير مؤكد حتى تتم مراجعة صفحة الـMint الرسمية وشروطها. سعر الإدراج في OpenSea ليس سعر الـMint. رسوم Gas تُعرض منفصلة ولا تُعتبر مجانية تلقائياً.</p>
+   <select id="liveChain"><option value="">كل الشبكات</option><option value="ethereum">Ethereum</option><option value="base">Base</option><option value="polygon">Polygon</option><option value="arbitrum">Arbitrum</option><option value="optimism">Optimism</option><option value="avalanche">Avalanche</option><option value="solana">Solana</option><option value="bnb">BNB Chain</option></select>
+   <div class="actions"><button id="loadDrops" type="button">اكتشاف الإصدارات</button><button id="liveSearch" class="secondary" type="button">بحث عن مجموعة</button></div>
+   <label for="liveQuery">اسم مجموعة / مشروع للبحث</label>
+   <input id="liveQuery" maxlength="100" placeholder="اكتب اسم المجموعة">
+   <div id="liveResults" aria-live="polite"><div class="empty">اضغط «اكتشاف الإصدارات» لعرض البيانات.</div></div>
+   <p class="notice">لن ننفذ Mint أو شراء أو توقيع. لا نعتبر المشروع فرصة مجانية مؤكدة إلا إذا أظهرت مرحلة الـMint سعراً صفرياً في تفاصيل OpenSea. قد تتغير الأسعار والشروط؛ افتح صفحة المشروع الرسمية وتحقق قبل أي قرار.</p>
   </section>
-
   <section class="panel">
    <h2>🖼️ المشاريع المكتشفة</h2>
    <div class="empty">لا توجد مشاريع موثقة لعرضها بعد.<br>سيظهر هنا اسم المشروع، الشبكة، رابط المصدر، وسعر الـMint ورسوم الشبكة.</div>
@@ -182,7 +172,7 @@ $("openSeaSearch").addEventListener("click",()=>{
 });
 $("openSeaHome").addEventListener("click",()=>window.open("https://opensea.io/","_blank","noopener,noreferrer"));
 $("openseaQuery").addEventListener("keydown",e=>{if(e.key==="Enter")$("openSeaSearch").click()});
-$("checkBtn").addEventListener("click",()=>{$("scanMessage").textContent="اتصال بيانات OpenSea API غير مفعّل بعد. البحث يفتح موقع OpenSea الرسمي فقط؛ لا يوجد فحص آلي للأسعار أو اكتشاف مباشر حالياً.";});
+$("checkBtn").addEventListener("click",()=>$("loadDrops").click());
 $("resetScan").addEventListener("click",()=>{$("scanMessage").textContent="لم يتم الاتصال بمصدر بيانات حتى الآن.";});
 $("mintDemoBtn").addEventListener("click",()=>{
  $("mintDemoStatus").textContent="تمت محاكاة الموافقة داخل المشروع — لا توجد معاملة حقيقية.";
@@ -194,66 +184,91 @@ $("transferDemoBtn").addEventListener("click",()=>{
  $("okxDemoMessage").textContent="محاكاة فقط: لم يتم إرسال معاملة تحويل إلى الشبكة.";
 });
 
-const API_BASE="https://api.opensea.io/api/v2";
-const API_SESSION_KEY="nftHunterOpenSeaApiKey";
-const apiInput=$("apiKeyInput"), apiStatus=$("apiStatus"), liveResults=$("liveResults");
-function apiKey(){return sessionStorage.getItem(API_SESSION_KEY)||""}
-function setApiStatus(t){apiStatus.textContent=t}
-function apiHeaders(){return {"accept":"application/json","x-api-key":apiKey()}}
-async function osRequest(path){
- if(!apiKey())throw new Error("أدخل مفتاح OpenSea API أولاً.");
- const response=await fetch(API_BASE+path,{headers:apiHeaders()});
- if(!response.ok){let detail="";try{const j=await response.json();detail=(j.errors||[]).join(" ")}catch(e){};throw new Error("OpenSea API ("+response.status+"): "+(detail||response.statusText))}
- return response.json();
+const API_PROXY="/api/opensea";
+const apiStatus=$("apiStatus"),liveResults=$("liveResults");
+async function osRequest(path,params={}){
+ const query=new URLSearchParams({path,...params});
+ const response=await fetch(API_PROXY+"?"+query.toString(),{headers:{"accept":"application/json"}});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"تعذر الاتصال بخدمة OpenSea ("+response.status+").");
+ return data;
 }
-function renderLive(items){
+function priceIsZero(price){
+ if(price===0)return true;
+ if(typeof price!=="string"&&typeof price!=="number")return false;
+ const n=Number(String(price).trim().replace(/,/g,""));
+ return Number.isFinite(n)&&n===0;
+}
+function makeEl(tag,cls,txt){
+ const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=String(txt);return el;
+}
+function renderDrops(items){
  liveResults.replaceChildren();
- if(!items.length){liveResults.innerHTML='<div class="empty">لم يتم العثور على مجموعات في هذه الصفحة.</div>';return}
- items.forEach(item=>{
-  const c=item.collection||item;
-  const name=c.name||c.collection||"مجموعة دون اسم";
-  const slug=c.collection||c.slug||"";
-  const url=c.opensea_url||(slug?"https://opensea.io/collection/"+encodeURIComponent(slug):"https://opensea.io/");
-  const card=document.createElement("article");card.className="live-card";
-  const img=document.createElement("img");img.alt="";img.loading="lazy";img.src=c.image_url||"";
-  const body=document.createElement("div");
-  const h=document.createElement("h3");h.textContent=name;
-  const desc=document.createElement("p");desc.textContent=(c.description||"لا يوجد وصف متاح.").slice(0,220);
-  const meta=document.createElement("p");meta.textContent="الشبكة: "+((c.contracts||[]).map(x=>x.chain).filter(Boolean).join(", ")||$("liveChain").value)+" · حالة Free Mint: غير مؤكدة";
-  const tag=document.createElement("span");tag.className="live-tag";tag.textContent="يتطلب تحقق Mint";
-  const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="فتح المجموعة على OpenSea";
-  body.append(h,desc,meta,tag,document.createElement("br"),link);
-  if(c.project_url){const official=document.createElement("a");official.href=c.project_url;official.target="_blank";official.rel="noopener noreferrer";official.textContent=" · موقع المشروع";body.append(official)}
-  card.append(img,body);liveResults.append(card);
+ if(!items.length){liveResults.append(makeEl("div","empty","لم تُرجع OpenSea إصدارات ضمن هذا الاختيار."));return}
+ items.forEach(drop=>{
+  const card=makeEl("article","live-card");
+  const img=makeEl("img");img.alt="";img.loading="lazy";img.src=drop.image_url||"";
+  const body=makeEl("div");
+  body.append(makeEl("h3","",drop.collection_name||drop.collection_slug||"مجموعة دون اسم"));
+  body.append(makeEl("p","","الشبكة: "+(drop.chain||"غير محددة")+" · الحالة: "+(drop.is_minting?"الـMint متاح حالياً":"قادم / غير نشط")));
+  const stage=drop.active_stage||drop.next_stage;
+  if(stage&&priceIsZero(stage.price)){
+   body.append(makeEl("span","live-tag","سعر المرحلة صفر حسب OpenSea"));
+   body.append(makeEl("p","","السعر: 0 · رسوم Gas غير مشمولة وقد تكون مطلوبة."));
+  }else if(stage){
+   body.append(makeEl("span","live-tag","ليس Free Mint مؤكداً"));
+   body.append(makeEl("p","","سعر المرحلة: "+(stage.price??"غير معلن")+" · العملة: "+(stage.price_currency_address||"راجع صفحة الإصدار")));
+  }else{
+   body.append(makeEl("span","live-tag","السعر غير معروف — لا تصنيف مجاني"));
+  }
+  if(stage&&stage.start_time)body.append(makeEl("p","","بداية المرحلة: "+stage.start_time));
+  const link=makeEl("a","", "فتح صفحة الإصدار في OpenSea");link.href=drop.opensea_url||("https://opensea.io/collection/"+encodeURIComponent(drop.collection_slug||""));link.target="_blank";link.rel="noopener noreferrer";body.append(link);
+  const detail=makeEl("button","secondary","فحص جميع مراحل السعر");detail.type="button";detail.style.marginTop="9px";
+  const detailBox=makeEl("div","");detailBox.style.marginTop="8px";
+  detail.addEventListener("click",async()=>{
+   detail.disabled=true;detail.textContent="جارٍ الفحص...";
+   try{
+    const d=await osRequest("drops/"+encodeURIComponent(drop.collection_slug));
+    detailBox.replaceChildren();
+    (d.stages||[]).forEach(s=>{
+     const free=priceIsZero(s.price);
+     const rowText=(s.label||s.stage_type||"مرحلة")+": "+(s.price??"السعر غير معلن")+(free?" — سعر صفري حسب OpenSea (Gas منفصل)":"")+(s.start_time?" · "+s.start_time:"");
+     detailBox.append(makeEl("p","",rowText));
+    });
+    if(!(d.stages||[]).length)detailBox.append(makeEl("p","","لا توجد تفاصيل مراحل سعر متاحة."));
+    detail.textContent="تم فحص المراحل";
+   }catch(e){detailBox.textContent=e.message;detail.textContent="إعادة الفحص";detail.disabled=false}
+  });
+  body.append(detail,detailBox);card.append(img,body);liveResults.append(card);
  });
 }
-$("saveApiKey").addEventListener("click",()=>{
- const k=apiInput.value.trim();if(!k){setApiStatus("أدخل المفتاح أولاً.");return}
- sessionStorage.setItem(API_SESSION_KEY,k);apiInput.value="";setApiStatus("تم حفظ المفتاح لهذه الجلسة. جارٍ اختبار الاتصال...");
- osRequest("/chains").then(d=>setApiStatus("متصل بنجاح مع OpenSea API. الشبكات المتاحة: "+((d.chains||[]).length||"—"))).catch(e=>{sessionStorage.removeItem(API_SESSION_KEY);setApiStatus(e.message)});
-});
-$("getFreeKey").addEventListener("click",async()=>{
- setApiStatus("جارٍ طلب مفتاح مجاني مؤقت من OpenSea...");
+async function loadDrops(){
+ apiStatus.textContent="جارٍ الاتصال بخادم OpenSea...";
+ liveResults.replaceChildren(makeEl("div","empty","جارٍ تحميل الإصدارات..."));
  try{
-  const r=await fetch(API_BASE+"/auth/keys",{method:"POST",headers:{"accept":"application/json"}});
-  if(!r.ok)throw new Error("تعذر الطلب من المتصفح ("+r.status+"). يمكنك إنشاء مفتاح من OpenSea Developer.");
-  const d=await r.json();if(!d.api_key)throw new Error("لم يُرجع OpenSea مفتاحاً.");
-  sessionStorage.setItem(API_SESSION_KEY,d.api_key);setApiStatus("تم إنشاء مفتاح مجاني مؤقت والاتصال به. الصلاحية: "+(d.expires_at||"حسب OpenSea")+" · لا تشارك المفتاح.");
-  osRequest("/chains").then(()=>setApiStatus("اتصال OpenSea API يعمل. المفتاح مؤقت وقد تنتهي صلاحيته خلال 7 أيام."));
- }catch(e){setApiStatus(e.message+" رابط إنشاء المفتاح: https://docs.opensea.io/reference/api-keys");}
-});
+  const params={type:$("dropType").value,limit:"50"};
+  const chain=$("liveChain").value;if(chain)params.chains=chain;
+  const data=await osRequest("drops",params);
+  apiStatus.textContent="متصل بـ OpenSea · عدد النتائج: "+((data.drops||[]).length);
+  renderDrops(data.drops||[]);
+ }catch(e){apiStatus.textContent=e.message;liveResults.replaceChildren(makeEl("div","empty",e.message))}
+}
+$("loadDrops").addEventListener("click",loadDrops);
 $("liveSearch").addEventListener("click",async()=>{
- const q=$("liveQuery").value.trim();if(!q){setApiStatus("اكتب اسم المجموعة أو المشروع للبحث.");return}
- liveResults.innerHTML='<div class="empty">جارٍ البحث في OpenSea...</div>';
- try{const d=await osRequest("/search?"+new URLSearchParams({query:q,chains:$("liveChain").value,asset_types:"collection",limit:"30"}));renderLive((d.results||[]).filter(x=>x.type==="collection"))}
- catch(e){liveResults.innerHTML='<div class="empty">'+safe(e.message)+'</div>'}
+ const q=$("liveQuery").value.trim();if(!q){apiStatus.textContent="اكتب اسم مجموعة للبحث.";return}
+ liveResults.replaceChildren(makeEl("div","empty","جارٍ البحث..."));
+ try{
+  const params={query:q,asset_types:"collection",limit:"30"};
+  const chain=$("liveChain").value;if(chain)params.chains=chain;
+  const data=await osRequest("search",params);
+  const collections=(data.results||[]).filter(x=>x.type==="collection").map(x=>x.collection);
+  apiStatus.textContent="نتائج البحث: "+collections.length+" · تحقق من سعر الـMint في تفاصيل كل مشروع.";
+  renderDrops(collections.map(c=>({collection_name:c.name,collection_slug:c.collection||c.slug,chain:(c.contracts||[])[0]?.chain,image_url:c.image_url,opensea_url:c.opensea_url,is_minting:false})));
+ }catch(e){apiStatus.textContent=e.message;liveResults.replaceChildren(makeEl("div","empty",e.message))}
 });
-$("latestCollections").addEventListener("click",async()=>{
- liveResults.innerHTML='<div class="empty">جارٍ تحميل المجموعات...</div>';
- try{const d=await osRequest("/collections?"+new URLSearchParams({chain:$("liveChain").value,limit:"30",order_by:"created_date"}));renderLive(d.collections||[])}
- catch(e){liveResults.innerHTML='<div class="empty">'+safe(e.message)+'</div>'}
-});
-if(apiKey())setApiStatus("يوجد مفتاح محفوظ لهذه الجلسة. اضغط بحثاً أو أحدث المجموعات.");
+$("liveQuery").addEventListener("keydown",e=>{if(e.key==="Enter")$("liveSearch").click()});
+osRequest("chains").then(d=>{apiStatus.textContent="الخادم متصل · الشبكات المدعومة: "+((d.chains||[]).length||"—")}).catch(e=>{apiStatus.textContent=e.message});
+
 
 render();
 </script>
