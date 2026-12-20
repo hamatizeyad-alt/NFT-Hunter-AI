@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFT Hunter AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+ padding:20px;
+}
+header{
+ text-align:center;
+ padding:25px 10px;
+}
+.logo{font-size:34px;font-weight:bold;color:#8b7cff}
+.subtitle{color:#aab2cc}
+.panel{
+ background:#171f35;
+ border:1px solid #293653;
+ border-radius:16px;
+ padding:18px;
+ margin:15px 0;
+}
+input{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #45516d;
+ background:#0b1020;
+ color:white;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ background:#7865ff;
+ border:0;
+ border-radius:10px;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+}
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.stat{
+ background:#202b46;
+ padding:17px;
+ border-radius:12px;
+ text-align:center;
+}
+.stat strong{display:block;font-size:23px;color:#9b8cff}
+.result{color:#cbd5e1;line-height:1.8}
+footer{text-align:center;color:#77829d;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">💎 NFT HUNTER AI</div>
+ <p class="subtitle">Your Smart NFT Discovery Platform</p>
+ <p>منصة اكتشاف وتحليل مشاريع NFT</p>
+</header>
+
+<div class="panel">
+ <h3>🔎 البحث عن NFT</h3>
+ <input id="search" placeholder="اكتب اسم مجموعة NFT...">
+ <button onclick="searchNFT()">ابدأ البحث</button>
+ <div id="result" class="result"></div>
+</div>
+
+<div class="stats">
+ <div class="stat">
+  <strong>AI</strong>
+  <span>محلل ذكي</span>
+ </div>
+ <div class="stat">
+  <strong>24/7</strong>
+  <span>مراقبة مستمرة</span>
+ </div>
+ <div class="stat">
+  <strong>ETH</strong>
+  <span>Ethereum</span>
+ </div>
+ <div class="stat">
+  <strong>BNB</strong>
+  <span>BNB Chain</span>
+ </div>
+</div>
+
+<div class="panel">
+ <h3>🧠 AI Analyzer</h3>
+ <p class="result">
+ نظام تحليل مجموعات NFT واكتشاف المشاريع الجديدة.
+ </p>
+ <p style="color:#ffca75">
+ الحالة: النسخة التجريبية - لم يتم ربط مصادر البيانات بعد.
+ </p>
+</div>
+
+<div class="panel">
+ <h3>👛 Wallet Center</h3>
+ <p class="result">
+ مركز متابعة المحافظ الرقمية.
+ </p>
+ <p>سيتم إضافة وظائف متابعة المحافظ لاحقاً.</p>
+</div>
+
+<footer>
+ NFT HUNTER AI © 2026
+</footer>
+
+<script>
+function searchNFT(){
+ const name=document.getElementById("search").value.trim();
+ const result=document.getElementById("result");
+ if(!name){
+  result.textContent="يرجى كتابة اسم مجموعة NFT أولاً.";
+  return;
+ }
+ result.textContent="تم استلام طلب البحث عن: "+name+
+ " — البحث المباشر غير مربوط بعد.";
+}
+</script>
+
+</body>
+</html>
