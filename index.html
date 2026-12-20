@@ -41,8 +41,8 @@ footer{text-align:center;color:#65718d;font-size:12px;padding:20px}
 </section>
 <div class="grid">
  <div class="stat"><b id="walletCount">0</b><span>المحافظ المسجلة على هذا الجهاز</span></div>
- <div class="stat"><b>2</b><span>شبكات مخطط لدعمها</span></div>
- <div class="stat"><b>0</b><span>فرص موثقة حالياً</span></div>
+ <div class="stat"><b>2</b><span>شبكتان ضمن خيارات التسجيل</span></div>
+ <div class="stat"><b>0</b><span>فرص Free Mint تم التحقق منها</span></div>
  <div class="stat"><b>—</b><span>حالة فحص المصادر المباشرة</span></div>
 </div>
 <div class="layout">
@@ -113,7 +113,7 @@ function render(){
   card.append(title,address,meta);
   const actions=document.createElement("div");actions.className="actions";
   if(w.type!=="main"){const make=document.createElement("button");make.className="secondary";make.textContent="تعيين رئيسية";make.onclick=()=>{wallets=wallets.map((x,j)=>({...x,type:j===i?"main":"sub"}));persist()};actions.append(make)}
-  const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=()=>{if(confirm("حذف العنوان من هذه القائمة؟")){wallets.splice(i,1);persist()}};actions.append(del);card.append(actions);list.append(card);
+  const profile=document.createElement("button");profile.className="secondary";profile.textContent="عرض على OpenSea";profile.onclick=()=>window.open("https://opensea.io/"+encodeURIComponent(w.address),"_blank","noopener,noreferrer");actions.append(profile);\n  const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=()=>{if(confirm("حذف العنوان من هذه القائمة؟")){wallets.splice(i,1);persist()}};actions.append(del);card.append(actions);list.append(card);
  });
 }
 $("addWallet").addEventListener("click",()=>{
@@ -128,7 +128,7 @@ $("openSeaSearch").addEventListener("click",()=>{
  window.open("https://opensea.io/search?q="+encodeURIComponent(q),"_blank","noopener,noreferrer");
  $("openSeaMessage").textContent="تم فتح نتائج البحث في OpenSea. تحقق يدوياً من سعر الـMint ورسوم الشبكة وشروط المشروع.";
 });
-$("openSeaHome").addEventListener("click",()=>window.open("https://opensea.io/","_blank","noopener,noreferrer"));
+$("openSeaHome").addEventListener("click",()=>window.open("https://opensea.io/","_blank","noopener,noreferrer"));\n$("openseaQuery").addEventListener("keydown",e=>{if(e.key==="Enter")$("openSeaSearch").click()});
 $("checkBtn").addEventListener("click",()=>{$("scanMessage").textContent="اتصال بيانات OpenSea API غير مفعّل بعد. البحث يفتح موقع OpenSea الرسمي فقط؛ لا يوجد فحص آلي للأسعار أو اكتشاف مباشر حالياً.";});
 $("resetScan").addEventListener("click",()=>{$("scanMessage").textContent="لم يتم الاتصال بمصدر بيانات حتى الآن.";});
 render();
