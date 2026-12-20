@@ -67,6 +67,22 @@ footer{text-align:center;color:#65718d;font-size:12px;padding:20px}
    <div class="empty">لا توجد مشاريع موثقة لعرضها بعد.<br>سيظهر هنا اسم المشروع، الشبكة، رابط المصدر، وسعر الـMint ورسوم الشبكة.</div>
   </section>
   <section class="panel">
+   <h2>🦊 OKX Wallet — لوحة الموافقات</h2>
+   <p>واجهة تجريبية لتوضيح خطوات الموافقة داخل NFT Hunter AI. الربط الحقيقي بـ OKX وتنفيذ المعاملات غير مفعّلين في هذه النسخة.</p>
+   <div class="notice">حالة الاتصال: غير متصل · لا تدخل عبارة الاسترداد أو المفتاح الخاص هنا. أزرار هذه اللوحة تغيّر حالة العرض فقط ولا تنفّذ Mint أو تحويلات.</div>
+   <div class="wallet">
+    <strong>عملية Mint — موافقة المحفظة</strong>
+    <small id="mintDemoStatus">بانتظار الاختيار · محاكاة فقط</small>
+    <div class="actions"><button id="mintDemoBtn" type="button">محاكاة موافقة Mint</button></div>
+   </div>
+   <div class="wallet">
+    <strong>نقل NFT إلى المحفظة الرئيسية</strong>
+    <small id="transferDemoStatus">بانتظار نجاح Mint · محاكاة فقط</small>
+    <div class="actions"><button id="transferDemoBtn" class="secondary" type="button" disabled>محاكاة موافقة التحويل</button></div>
+   </div>
+   <p id="okxDemoMessage" aria-live="polite">هذه معاينة للواجهة فقط؛ لم يتم الاتصال بـ OKX Wallet أو إرسال أي معاملة.</p>
+  </section>
+  <section class="panel">
    <h2>📦 مقتنيات NFT</h2>
    <p>سيتم عرض المقتنيات العامة بعد ربط مزود بيانات موثوق بعناوين المحافظ.</p>
   </section>
@@ -132,6 +148,15 @@ $("openSeaSearch").addEventListener("click",()=>{
 $("openSeaHome").addEventListener("click",()=>window.open("https://opensea.io/","_blank","noopener,noreferrer"));\n$("openseaQuery").addEventListener("keydown",e=>{if(e.key==="Enter")$("openSeaSearch").click()});
 $("checkBtn").addEventListener("click",()=>{$("scanMessage").textContent="اتصال بيانات OpenSea API غير مفعّل بعد. البحث يفتح موقع OpenSea الرسمي فقط؛ لا يوجد فحص آلي للأسعار أو اكتشاف مباشر حالياً.";});
 $("resetScan").addEventListener("click",()=>{$("scanMessage").textContent="لم يتم الاتصال بمصدر بيانات حتى الآن.";});
+$("mintDemoBtn").addEventListener("click",()=>{
+ $("mintDemoStatus").textContent="تمت محاكاة الموافقة داخل المشروع — لا توجد معاملة حقيقية.";
+ $("transferDemoBtn").disabled=false;
+ $("okxDemoMessage").textContent="محاكاة فقط: في الربط الحقيقي، ستُراجع المعاملة وتُوقّع من OKX Wallet.";
+});
+$("transferDemoBtn").addEventListener("click",()=>{
+ $("transferDemoStatus").textContent="تمت محاكاة طلب التحويل — لم يتم نقل أي NFT.";
+ $("okxDemoMessage").textContent="محاكاة فقط: لم يتم إرسال معاملة تحويل إلى الشبكة.";
+});
 render();
 </script>
 </body>
