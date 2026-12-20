@@ -38,12 +38,13 @@
 
 ## تشغيل محلي
 
-يمكن فتح `index.html` للمعاينة، لكن الاتصال المباشر يحتاج إلى بيئة تدعم Cloudflare Pages Functions. للتطوير المحلي استخدم Wrangler مع سر محلي غير مرفوع إلى GitHub:
+يمكن فتح `index.html` للمعاينة، لكن الاتصال المباشر يحتاج إلى بيئة تدعم Cloudflare Pages Functions. للتطوير المحلي أنشئ ملف `.dev.vars` في جذر المشروع (ولا ترفعه إلى GitHub) وضع داخله:
 
-```bash
-npx wrangler pages dev .
-npx wrangler pages secret put OPENSEA_API_KEY
+```text
+OPENSEA_API_KEY=ضع_المفتاح_هنا
 ```
+
+ثم شغّل `npx wrangler pages dev .`.
 
 ## مراجع رسمية
 
