@@ -163,16 +163,6 @@ $("openSeaHome").addEventListener("click",()=>window.open("https://opensea.io/",
 $("openseaQuery").addEventListener("keydown",e=>{if(e.key==="Enter")$("openSeaSearch").click()});
 $("checkBtn").addEventListener("click",()=>$("loadDrops").click());
 $("resetScan").addEventListener("click",()=>{$("scanMessage").textContent="لم يتم الاتصال بمصدر بيانات حتى الآن.";});
-$("mintDemoBtn").addEventListener("click",()=>{
- $("mintDemoStatus").textContent="تمت محاكاة الموافقة داخل المشروع — لا توجد معاملة حقيقية.";
- $("transferDemoBtn").disabled=false;
- $("okxDemoMessage").textContent="محاكاة فقط: في الربط الحقيقي، ستُراجع المعاملة وتُوقّع من OKX Wallet.";
-});
-$("transferDemoBtn").addEventListener("click",()=>{
- $("transferDemoStatus").textContent="تمت محاكاة طلب التحويل — لم يتم نقل أي NFT.";
- $("okxDemoMessage").textContent="محاكاة فقط: لم يتم إرسال معاملة تحويل إلى الشبكة.";
-});
-
 const API_PROXY="/api/opensea";
 const apiStatus=$("apiStatus"),liveResults=$("liveResults");
 async function osRequest(path,params={}){
