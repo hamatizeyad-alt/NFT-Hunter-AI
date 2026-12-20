@@ -80,6 +80,12 @@ footer{text-align:center;color:#65718d;font-size:12px;padding:20px}
     <small id="transferDemoStatus">بانتظار نجاح Mint · محاكاة فقط</small>
     <div class="actions"><button id="transferDemoBtn" class="secondary" type="button" disabled>محاكاة موافقة التحويل</button></div>
    </div>
+   <div class="wallet">
+    <strong>مراجعة الطلبات المجمّعة</strong>
+    <small id="batchReviewStatus">لا توجد طلبات موثقة جاهزة للمراجعة.</small>
+    <div class="actions"><button id="batchReviewBtn" class="secondary" type="button" disabled>موافقة على الشراء للكل</button></div>
+   </div>
+   <p class="notice">الزر معطّل حتى وصول طلبات Free Mint موثقة. عند تفعيله مستقبلاً سيجهّز قائمة مراجعة فقط؛ كل معاملة ستبقى منفصلة وتحتاج موافقتك وتوقيعك داخل OKX. لا توجد موافقة أو عملية شراء جماعية تلقائية.</p>
    <p id="okxDemoMessage" aria-live="polite">هذه معاينة للواجهة فقط؛ لم يتم الاتصال بـ OKX Wallet أو إرسال أي معاملة.</p>
   </section>
   <section class="panel">
@@ -145,7 +151,8 @@ $("openSeaSearch").addEventListener("click",()=>{
  window.open("https://opensea.io/search?q="+encodeURIComponent(q),"_blank","noopener,noreferrer");
  $("openSeaMessage").textContent="تم فتح نتائج البحث في OpenSea. تحقق يدوياً من سعر الـMint ورسوم الشبكة وشروط المشروع.";
 });
-$("openSeaHome").addEventListener("click",()=>window.open("https://opensea.io/","_blank","noopener,noreferrer"));\n$("openseaQuery").addEventListener("keydown",e=>{if(e.key==="Enter")$("openSeaSearch").click()});
+$("openSeaHome").addEventListener("click",()=>window.open("https://opensea.io/","_blank","noopener,noreferrer"));
+$("openseaQuery").addEventListener("keydown",e=>{if(e.key==="Enter")$("openSeaSearch").click()});
 $("checkBtn").addEventListener("click",()=>{$("scanMessage").textContent="اتصال بيانات OpenSea API غير مفعّل بعد. البحث يفتح موقع OpenSea الرسمي فقط؛ لا يوجد فحص آلي للأسعار أو اكتشاف مباشر حالياً.";});
 $("resetScan").addEventListener("click",()=>{$("scanMessage").textContent="لم يتم الاتصال بمصدر بيانات حتى الآن.";});
 $("mintDemoBtn").addEventListener("click",()=>{
