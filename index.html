@@ -130,6 +130,7 @@ function render(){
   const actions=document.createElement("div");actions.className="actions";
   if(w.type!=="main"){const make=document.createElement("button");make.className="secondary";make.textContent="تعيين رئيسية";make.onclick=()=>{wallets=wallets.map((x,j)=>({...x,type:j===i?"main":"sub"}));persist()};actions.append(make)}
   const profile=document.createElement("button");profile.className="secondary";profile.textContent="عرض على OpenSea";profile.onclick=()=>window.open("https://opensea.io/"+encodeURIComponent(w.address),"_blank","noopener,noreferrer");actions.append(profile);
+  const approval=document.createElement("button");approval.textContent=w.approvalStatus==="approved"?"تمت الموافقة (محاكاة)":"موافقة هذه المحفظة";approval.className=w.approvalStatus==="approved"?"secondary":"";approval.onclick=()=>{wallets[i]={...wallets[i],approvalStatus:"approved"};persist()};actions.append(approval);
   const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=()=>{if(confirm("حذف العنوان من هذه القائمة؟")){wallets.splice(i,1);persist()}};actions.append(del);card.append(actions);list.append(card);
  });
 }
