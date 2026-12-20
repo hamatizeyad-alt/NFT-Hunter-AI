@@ -96,7 +96,9 @@ footer{text-align:center;color:#65718d;font-size:12px;padding:20px}
   </section>
   <section class="panel">
    <h2>📦 مقتنيات NFT</h2>
-   <p>سيتم عرض المقتنيات العامة بعد ربط مزود بيانات موثوق بعناوين المحافظ.</p>
+   <p>بعد اتصال OKX، يمكنك جلب مقتنيات العنوان العام الحالي من OpenSea للقراءة فقط.</p>
+   <div class="actions"><button id="loadOwnedNfts" class="secondary" type="button" disabled>عرض مقتنيات المحفظة المتصلة</button></div>
+   <div id="ownedNfts" aria-live="polite"><div class="empty">اتصل بمحفظة OKX أولاً، ثم اعرض مقتنياتها.</div></div>
   </section>
  </main>
  <aside>
@@ -263,20 +265,41 @@ const okxStatus=$("okxConnectionStatus");
 const okxAccount=$("okxAccount");
 const okxNetwork=$("okxNetwork");
 let connectedOkxProvider=null;
+let connectedOkxAddress="";
+let connectedChainSlug="";
 function networkLabel(chainId){
  const names={"0x1":"Ethereum","0x38":"BNB Chain","0x2105":"Base","0x89":"Polygon","0xa4b1":"Arbitrum One","0xa":"Optimism","0xa86a":"Avalanche"};
  return names[String(chainId).toLowerCase()]||("شبكة غير معروفة ("+chainId+")");
 }
+function chainSlugForId(chainId){
+ const chains={"0x1":"ethereum","0x38":"bnb","0x2105":"base","0x89":"polygon","0xa4b1":"arbitrum","0xa":"optimism","0xa86a":"avalanche"};
+ return chains[String(chainId).toLowerCase()]||"";
+}
+function renderOwnedNfts(items){
+ const target=$("ownedNfts");target.replaceChildren();
+ if(!items.length){target.append(makeEl("div","empty","لم يعثر OpenSea على مقتنيات لهذا العنوان في هذه الشبكة."));return}
+ target.append(makeEl("p","", "عدد المقتنيات المعروضة: "+items.length));
+ items.forEach(nft=>{
+  const card=makeEl("article","live-card");
+  const img=makeEl("img");img.alt="";img.loading="lazy";img.src=nft.display_image_url||nft.image_url||"";
+  const body=makeEl("div");
+  body.append(makeEl("h3","",nft.name||("NFT #"+nft.identifier)));
+  body.append(makeEl("p","","المجموعة: "+(nft.collection||"غير معروفة")+" · الكمية: "+(nft.quantity_string||nft.quantity||1)));
+  const link=makeEl("a","","فتح على OpenSea");link.href=nft.opensea_url||"https://opensea.io/";link.target="_blank";link.rel="noopener noreferrer";body.append(link);
+  card.append(img,body);target.append(card);
+ });
+}
+
 function showOkxAccount(accounts){
  const account=Array.isArray(accounts)&&accounts.length?accounts[0]:"";
- if(!account){okxAccount.textContent="—";okxStatus.textContent="تم فصل صلاحية عرض الحساب أو لا يوجد حساب متاح.";return}
- okxAccount.textContent=account;
+ if(!account){connectedOkxAddress="";okxAccount.textContent="—";okxStatus.textContent="تم فصل صلاحية عرض الحساب أو لا يوجد حساب متاح.";$("loadOwnedNfts").disabled=true;return}
+ connectedOkxAddress=account;okxAccount.textContent=account;
  okxStatus.textContent="متصل بـ OKX · عرض عام فقط";
 }
 async function refreshOkxNetwork(){
  if(!connectedOkxProvider)return;
- try{const chain=await connectedOkxProvider.request({method:"eth_chainId"});okxNetwork.textContent="الشبكة: "+networkLabel(chain)}
- catch(e){okxNetwork.textContent="تعذر قراءة الشبكة الحالية."}
+ try{const chain=await connectedOkxProvider.request({method:"eth_chainId"});connectedChainSlug=chainSlugForId(chain);okxNetwork.textContent="الشبكة: "+networkLabel(chain);$("loadOwnedNfts").disabled=!connectedChainSlug||!connectedOkxAddress}
+ catch(e){connectedChainSlug="";$("loadOwnedNfts").disabled=true;okxNetwork.textContent="تعذر قراءة الشبكة الحالية."}
 }
 okxConnectButton.addEventListener("click",async()=>{
  okxConnectButton.disabled=true;okxStatus.textContent="بانتظار موافقة OKX على مشاركة العنوان العام...";
@@ -294,6 +317,15 @@ okxConnectButton.addEventListener("click",async()=>{
   }
  }catch(e){okxStatus.textContent=e.code===4001?"رفضت طلب مشاركة العنوان. لم يحدث أي إجراء آخر.":(e.message||"تعذر الاتصال بمحفظة OKX.");}
  finally{okxConnectButton.disabled=false}
+});
+
+
+$("loadOwnedNfts").addEventListener("click",async()=>{
+ if(!connectedOkxAddress||!connectedChainSlug){$("ownedNfts").textContent="اتصل بمحفظة OKX واختر شبكة EVM مدعومة أولاً.";return}
+ const target=$("ownedNfts");target.replaceChildren(makeEl("div","empty","جارٍ تحميل مقتنيات المحفظة من OpenSea..."));
+ const path="chain/"+connectedChainSlug+"/account/"+connectedOkxAddress+"/nfts";
+ try{const data=await osRequest(path,{limit:"50"});renderOwnedNfts(data.nfts||[])}
+ catch(e){target.replaceChildren(makeEl("div","empty",e.message))}
 });
 
 render();
