@@ -113,7 +113,8 @@ function render(){
   card.append(title,address,meta);
   const actions=document.createElement("div");actions.className="actions";
   if(w.type!=="main"){const make=document.createElement("button");make.className="secondary";make.textContent="تعيين رئيسية";make.onclick=()=>{wallets=wallets.map((x,j)=>({...x,type:j===i?"main":"sub"}));persist()};actions.append(make)}
-  const profile=document.createElement("button");profile.className="secondary";profile.textContent="عرض على OpenSea";profile.onclick=()=>window.open("https://opensea.io/"+encodeURIComponent(w.address),"_blank","noopener,noreferrer");actions.append(profile);\n  const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=()=>{if(confirm("حذف العنوان من هذه القائمة؟")){wallets.splice(i,1);persist()}};actions.append(del);card.append(actions);list.append(card);
+  const profile=document.createElement("button");profile.className="secondary";profile.textContent="عرض على OpenSea";profile.onclick=()=>window.open("https://opensea.io/"+encodeURIComponent(w.address),"_blank","noopener,noreferrer");actions.append(profile);
+  const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=()=>{if(confirm("حذف العنوان من هذه القائمة؟")){wallets.splice(i,1);persist()}};actions.append(del);card.append(actions);list.append(card);
  });
 }
 $("addWallet").addEventListener("click",()=>{
