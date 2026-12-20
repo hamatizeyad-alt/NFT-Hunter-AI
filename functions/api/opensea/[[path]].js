@@ -1,5 +1,6 @@
 const API_ORIGIN = "https://api.opensea.io/api/v2";
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+const requestBuckets = new Map();
 
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...extra } });
@@ -8,6 +9,15 @@ function json(data, status = 200, extra = {}) {
 export async function onRequest(context) {
   const { request, env } = context;
   if (request.method !== "GET") return json({ error: "هذه الواجهة للقراءة فقط." }, 405);
+  const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Date.now();
+  const bucket = requestBuckets.get(clientIp) || { start: now, count: 0 };
+  if (now - bucket.start > 10 * 60 * 1000) { bucket.start = now; bucket.count = 0; }
+  bucket.count += 1;
+  requestBuckets.set(clientIp, bucket);
+  if (requestBuckets.size > 5000) requestBuckets.clear();
+  if (bucket.count > 40) return json({ error: "تم بلوغ حد الطلبات المؤقت لهذا الاتصال. انتظر قليلاً ثم أعد المحاولة." }, 429, { "retry-after": "600" });
+
   if (!env.OPENSEA_API_KEY) {
     return json({
       error: "الخادم غير مكتمل الإعداد: أضف OPENSEA_API_KEY كسِرّ في Cloudflare Pages ثم أعد النشر."
