@@ -33,7 +33,7 @@ footer{text-align:center;color:#65718d;font-size:12px;padding:20px}
 <body>
 <header>
  <div><div class="brand">💎 NFT HUNTER AI</div><div class="sub">منصة اكتشاف ومتابعة مشاريع NFT المجانية</div></div>
- <div class="pill">نسخة تطويرية · واجهة أولية</div>
+ <div class="pill">السوق المعتمد: OpenSea</div>
 </header>
 <section>
  <h1>لوحة التحكم</h1>
@@ -47,6 +47,14 @@ footer{text-align:center;color:#65718d;font-size:12px;padding:20px}
 </div>
 <div class="layout">
  <main>
+  <section class="panel">
+   <h2>🌊 البحث في OpenSea</h2>
+   <p>ابحث عن المجموعات على OpenSea وافتح صفحة النتائج الرسمية. نتائج البحث ليست إثباتاً أن الـMint مجاني؛ يجب التحقق من صفحة المشروع وشروطه ورسوم الشبكة بشكل مستقل.</p>
+   <label for="openseaQuery">اسم المجموعة أو المشروع</label>
+   <input id="openseaQuery" maxlength="100" placeholder="اكتب اسم مجموعة NFT">
+   <div class="actions"><button id="openSeaSearch" type="button">البحث في OpenSea</button><button class="secondary" id="openSeaHome" type="button">فتح OpenSea</button></div>
+   <p id="openSeaMessage" aria-live="polite">مصدر البحث: OpenSea الرسمي · لا يتم شراء أو Mint من هذه الصفحة.</p>
+  </section>
   <section class="panel">
    <h2>🔎 مكتشف Free Mint</h2>
    <p>سيعرض هذا القسم المشاريع التي تم التحقق من أن سعر الـMint فيها صفر. لا توجد حالياً خدمة بيانات مباشرة متصلة، لذلك لن نعرض فرصاً وهمية.</p>
@@ -114,7 +122,14 @@ $("addWallet").addEventListener("click",()=>{
  if(wallets.some(w=>w.address.toLowerCase()===address.toLowerCase())){alert("هذا العنوان مسجل بالفعل.");return}
  wallets=wallets.map(w=>({...w,type:type==="main"?"sub":w.type}));wallets.push({name,address,network,type});$("walletName").value="";$("walletAddress").value="";persist();
 });
-$("checkBtn").addEventListener("click",()=>{$("scanMessage").textContent="لم يتم ربط مزود بيانات بعد. لم يتم إجراء فحص على البلوكشين أو اكتشاف فرص مباشرة.";});
+$("openSeaSearch").addEventListener("click",()=>{
+ const q=$("openseaQuery").value.trim();
+ if(!q){$("openSeaMessage").textContent="اكتب اسم مجموعة أو مشروع أولاً.";return}
+ window.open("https://opensea.io/search?q="+encodeURIComponent(q),"_blank","noopener,noreferrer");
+ $("openSeaMessage").textContent="تم فتح نتائج البحث في OpenSea. تحقق يدوياً من سعر الـMint ورسوم الشبكة وشروط المشروع.";
+});
+$("openSeaHome").addEventListener("click",()=>window.open("https://opensea.io/","_blank","noopener,noreferrer"));
+$("checkBtn").addEventListener("click",()=>{$("scanMessage").textContent="اتصال بيانات OpenSea API غير مفعّل بعد. البحث يفتح موقع OpenSea الرسمي فقط؛ لا يوجد فحص آلي للأسعار أو اكتشاف مباشر حالياً.";});
 $("resetScan").addEventListener("click",()=>{$("scanMessage").textContent="لم يتم الاتصال بمصدر بيانات حتى الآن.";});
 render();
 </script>
