@@ -86,26 +86,13 @@ footer{text-align:center;color:#65718d;font-size:12px;padding:20px}
    <div class="empty">راجع نتائج الإصدارات في قسم OpenSea أعلاه؛ لا تُضاف الفرص إلى قائمة مؤكدة إلا بعد ظهور سعر مرحلة صفري ومراجعة صفحة المشروع. رسوم Gas منفصلة.</div>
   </section>
   <section class="panel">
-   <h2>🦊 OKX Wallet — لوحة الموافقات</h2>
-   <p>واجهة تجريبية لتوضيح خطوات الموافقة داخل NFT Hunter AI. الربط الحقيقي بـ OKX وتنفيذ المعاملات غير مفعّلين في هذه النسخة.</p>
-   <div class="notice">حالة الاتصال: غير متصل · لا تدخل عبارة الاسترداد أو المفتاح الخاص هنا. أزرار هذه اللوحة تغيّر حالة العرض فقط ولا تنفّذ Mint أو تحويلات.</div>
-   <div class="wallet">
-    <strong>عملية Mint — موافقة المحفظة</strong>
-    <small id="mintDemoStatus">بانتظار الاختيار · محاكاة فقط</small>
-    <div class="actions"><button id="mintDemoBtn" type="button">محاكاة موافقة Mint</button></div>
-   </div>
-   <div class="wallet">
-    <strong>نقل NFT إلى المحفظة الرئيسية</strong>
-    <small id="transferDemoStatus">بانتظار نجاح Mint · محاكاة فقط</small>
-    <div class="actions"><button id="transferDemoBtn" class="secondary" type="button" disabled>محاكاة موافقة التحويل</button></div>
-   </div>
-   <div class="wallet">
-    <strong>مراجعة الطلبات المجمّعة</strong>
-    <small id="batchReviewStatus">لا توجد طلبات موثقة جاهزة للمراجعة.</small>
-    <div class="actions"><button id="batchReviewBtn" class="secondary" type="button" disabled>موافقة على الشراء للكل</button></div>
-   </div>
-   <p class="notice">الزر معطّل حتى وصول طلبات Free Mint موثقة. عند تفعيله مستقبلاً سيجهّز قائمة مراجعة فقط؛ كل معاملة ستبقى منفصلة وتحتاج موافقتك وتوقيعك داخل OKX. لا توجد موافقة أو عملية شراء جماعية تلقائية.</p>
-   <p id="okxDemoMessage" aria-live="polite">هذه معاينة للواجهة فقط؛ لم يتم الاتصال بـ OKX Wallet أو إرسال أي معاملة.</p>
+   <h2>🦊 ربط OKX Wallet</h2>
+   <p>اتصال حقيقي للقراءة فقط لعرض عنوان محفظتك والشبكة الحالية. لا يطلب التطبيق توقيع رسائل أو معاملات، ولا ينفذ Mint أو شراء أو تحويل.</p>
+   <div class="notice">عند الضغط سيظهر طلب من OKX للسماح للموقع برؤية عنوانك العام فقط. لا توافق على أي طلب توقيع أو تحويل غير متوقع.</div>
+   <div class="actions"><button id="connectOkxBtn" type="button">اتصال بمحفظة OKX</button></div>
+   <p id="okxConnectionStatus" aria-live="polite">غير متصل.</p>
+   <div class="wallet"><strong>العنوان العام المتصل</strong><div id="okxAccount">—</div><small id="okxNetwork">الشبكة: —</small></div>
+   <p class="notice">إذا لم يظهر طلب الاتصال، افتح الموقع داخل متصفح OKX Wallet. هذا الربط لا يمنح الموقع صلاحية نقل أصولك.</p>
   </section>
   <section class="panel">
    <h2>📦 مقتنيات NFT</h2>
@@ -269,6 +256,45 @@ $("liveSearch").addEventListener("click",async()=>{
 $("liveQuery").addEventListener("keydown",e=>{if(e.key==="Enter")$("liveSearch").click()});
 osRequest("chains").then(d=>{apiStatus.textContent="الخادم متصل · الشبكات المدعومة: "+((d.chains||[]).length||"—")}).catch(e=>{apiStatus.textContent=e.message});
 
+
+
+const okxConnectButton=$("connectOkxBtn");
+const okxStatus=$("okxConnectionStatus");
+const okxAccount=$("okxAccount");
+const okxNetwork=$("okxNetwork");
+let connectedOkxProvider=null;
+function networkLabel(chainId){
+ const names={"0x1":"Ethereum","0x38":"BNB Chain","0x2105":"Base","0x89":"Polygon","0xa4b1":"Arbitrum One","0xa":"Optimism","0xa86a":"Avalanche"};
+ return names[String(chainId).toLowerCase()]||("شبكة غير معروفة ("+chainId+")");
+}
+function showOkxAccount(accounts){
+ const account=Array.isArray(accounts)&&accounts.length?accounts[0]:"";
+ if(!account){okxAccount.textContent="—";okxStatus.textContent="تم فصل صلاحية عرض الحساب أو لا يوجد حساب متاح.";return}
+ okxAccount.textContent=account;
+ okxStatus.textContent="متصل بـ OKX · عرض عام فقط";
+}
+async function refreshOkxNetwork(){
+ if(!connectedOkxProvider)return;
+ try{const chain=await connectedOkxProvider.request({method:"eth_chainId"});okxNetwork.textContent="الشبكة: "+networkLabel(chain)}
+ catch(e){okxNetwork.textContent="تعذر قراءة الشبكة الحالية."}
+}
+okxConnectButton.addEventListener("click",async()=>{
+ okxConnectButton.disabled=true;okxStatus.textContent="بانتظار موافقة OKX على مشاركة العنوان العام...";
+ try{
+  const provider=window.okxwallet||(window.ethereum&&window.ethereum.isOkxWallet?window.ethereum:null);
+  if(!provider||typeof provider.request!=="function")throw new Error("لم يتم العثور على OKX Wallet. افتح هذا الموقع داخل متصفح OKX Wallet ثم أعد المحاولة.");
+  connectedOkxProvider=provider;
+  const accounts=await provider.request({method:"eth_requestAccounts"});
+  if(!Array.isArray(accounts)||!accounts.length)throw new Error("لم تتم مشاركة أي عنوان.");
+  showOkxAccount(accounts);
+  await refreshOkxNetwork();
+  if(typeof provider.on==="function"){
+   provider.on("accountsChanged",showOkxAccount);
+   provider.on("chainChanged",refreshOkxNetwork);
+  }
+ }catch(e){okxStatus.textContent=e.code===4001?"رفضت طلب مشاركة العنوان. لم يحدث أي إجراء آخر.":(e.message||"تعذر الاتصال بمحفظة OKX.");}
+ finally{okxConnectButton.disabled=false}
+});
 
 render();
 </script>
